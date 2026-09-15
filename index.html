@@ -3,44 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Performance Dashboard</title>
+    <title>Interactive Student Profile Controller</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>Student Performance Dashboard</h1>
+    <h1 class="page-title">Interactive Student Profile Controller</h1>
+
+    <article id="profileCard" class="profile-card active" data-student-id="2026-001" data-status="active">
+        <h2 id="profileName">Maria Santos</h2>
+        <p id="profileProgram">BS Information Technology</p>
+        <p id="profileYear">3rd Year</p>
+        <p id="profileStatus">Active</p>
+
+        <div id="detailsPanel" class="details-panel">
+            <p id="studentIdDisplay">Student ID: 2026-001</p>
+        </div>
+    </article>
 
     <div class="controls">
-        <input type="text" id="searchInput" placeholder="Enter student name">
+        <div class="form-group">
+            <label>Name:</label>
+            <input type="text" id="nameInput" class="form-input" placeholder="Enter student name">
+        </div>
 
-        <select id="blockFilter">
-            <option value="All">All</option>
-            <option value="31-ITE-01">31-ITE-01</option>
-            <option value="31-ITE-02">31-ITE-02</option>
-            <option value="31-ITE-03">31-ITE-03</option>
-        </select>
+        <div class="form-group">
+            <label>Program:</label>
+            <select id="programSelect" class="form-select">
+                <option value="BS Information Technology">BS Information Technology</option>
+                <option value="BS Computer Science">BS Computer Science</option>
+                <option value="BS Information Systems">BS Information Systems</option>
+            </select>
+        </div>
 
-        <select id="statusFilter">
-            <option value="All">All</option>
-            <option value="Excellent">Excellent</option>
-            <option value="Passed">Passed</option>
-            <option value="Needs Improvement">Needs Improvement</option>
-            <option value="Failed">Failed</option>
-        </select>
+        <div class="form-group">
+            <label>Year Level:</label>
+            <select id="yearSelect" class="form-select">
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year" selected>3rd Year</option>
+                <option value="4th Year">4th Year</option>
+            </select>
+        </div>
 
-        <button id="applyBtn">Apply Filters</button>
-        <button id="resetBtn">Reset</button>
+        <div class="form-group">
+            <label>Status:</label>
+            <select id="statusSelect" class="form-select">
+                <option value="active">active</option>
+                <option value="inactive">inactive</option>
+            </select>
+        </div>
+
+        <div class="btn-group">
+            <button id="updateBtn" class="form-btn">Update Profile</button>
+            <button id="toggleDetailsBtn" class="form-btn">Toggle Details</button>
+            <button id="toggleThemeBtn" class="form-btn">Toggle Theme</button>
+            <button id="resetBtn" class="form-btn">Reset</button>
+        </div>
+
+        <p id="formMessage" class="form-message"></p>
     </div>
 
-    <div id="messageArea"></div>
-    <div id="studentList"></div>
-
-    <div class="summary">
-        <p>Total Displayed: <span id="displayedCount"></span></p>
-        <p>Class Average: <span id="classAverage"></span></p>
-        <p>Passing Students: <span id="passingCount"></span></p>
-        <p>Top Student: <span id="topStudent"></span></p>
-    </div>
-
-    <script type="module" src="js/main.js"></script>
+    <script src="js/app.js" defer></script>
 </body>
 </html>
